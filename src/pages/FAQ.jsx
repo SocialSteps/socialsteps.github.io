@@ -84,7 +84,7 @@ export default function FAQ() {
   };
 
   return (
-    <div className="glass-panel animate-fade-in" style={{ padding: '40px', minHeight: '100%' }}>
+    <div className="glass-panel animate-fade-in" style={{ padding: '40px', height: '100%', overflowY: 'auto' }}>
       <h2 style={{ marginBottom: '20px' }}>❓ Commonly Asked Questions</h2>
       
       <div style={{ position: 'relative', marginBottom: '30px' }}>

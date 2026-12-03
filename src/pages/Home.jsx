@@ -17,7 +17,7 @@ export default function Home({ profile }) {
   ];
 
   return (
-    <div className="glass-panel animate-fade-in" style={{ padding: '40px', display: 'flex', flexDirection: 'column', gap: '30px', minHeight: '100%', height: 'max-content' }}>
+    <div className="glass-panel animate-fade-in" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '20px', height: '100%', overflowY: 'auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '20px' }}>
         <div>
           <h1 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>Welcome to SocialSteps, {profile?.name || 'Friend'}! 🌟</h1>
@@ -45,11 +45,11 @@ export default function Home({ profile }) {
         </div>
       </div>
 
-      <div className="glass-panel" style={{ padding: '30px', background: 'rgba(155, 93, 229, 0.05)', border: '2px solid rgba(155, 93, 229, 0.2)' }}>
-        <h3 style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', color: 'var(--primary)' }}>
+      <div className="glass-panel" style={{ padding: '20px', background: 'rgba(155, 93, 229, 0.05)', border: '2px solid rgba(155, 93, 229, 0.2)' }}>
+        <h3 style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px', color: 'var(--primary)' }}>
           <Trophy size={28} /> Trophy Case
         </h3>
-        <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '15px', overflowX: 'auto', paddingBottom: '10px', scrollSnapType: 'x mandatory' }}>
           {badgeDefinitions.map(b => {
             const isUnlocked = badges.includes(b.id);
             return (
@@ -61,7 +61,8 @@ export default function Home({ profile }) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '15px',
-                minWidth: '250px',
+                flex: '0 0 250px',
+                scrollSnapAlign: 'start',
                 border: isUnlocked ? '2px solid var(--accent)' : '2px dashed #cbd5e0'
               }}>
                 <div style={{ color: isUnlocked ? 'var(--accent)' : '#a0aec0' }}>
@@ -77,7 +78,7 @@ export default function Home({ profile }) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
         
         <div className="glass-panel hover-effect" style={{ padding: '24px', border: 'none', background: 'rgba(255,255,255,0.8)', cursor: 'pointer' }} onClick={() => navigate('/chatbot')}>
           <MessageCircle size={40} color="var(--primary)" style={{ marginBottom: '16px' }} />

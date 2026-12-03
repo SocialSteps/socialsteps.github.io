@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { MessageCircle, HelpCircle, Star, BookOpen, Puzzle, Brain, PenTool, LogOut, UserCircle2 } from 'lucide-react';
 
-export default function Sidebar({ profile, onSignOut }) {
+export default function Sidebar({ profile, onSignOut, isOpen, onClose }) {
   const navItems = [
     { to: "/", icon: Star, label: "Welcome" },
     { to: "/chatbot", icon: MessageCircle, label: "Someone To Talk To" },
@@ -15,8 +15,10 @@ export default function Sidebar({ profile, onSignOut }) {
   ];
 
   return (
-    <div className="sidebar glass-panel">
-      <div className="profile-header" style={{ textAlign: 'center', marginBottom: '30px' }}>
+    <>
+      <div className={`drawer-overlay ${isOpen ? 'open' : ''}`} onClick={onClose} />
+      <div className={`sidebar glass-panel ${isOpen ? 'open' : ''}`}>
+        <div className="profile-header" style={{ textAlign: 'center', marginBottom: '30px' }}>
         <div style={{ 
           width: '80px', 
           height: '80px', 
@@ -39,6 +41,7 @@ export default function Sidebar({ profile, onSignOut }) {
           <NavLink
             key={item.to}
             to={item.to}
+            onClick={onClose}
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
             <item.icon size={20} />
@@ -49,7 +52,10 @@ export default function Sidebar({ profile, onSignOut }) {
 
       <div style={{ marginTop: 'auto', paddingTop: '20px' }}>
         <button 
-          onClick={onSignOut} 
+          onClick={() => {
+            onSignOut();
+            onClose();
+          }} 
           className="btn btn-secondary" 
           style={{ width: '100%', display: 'flex', justifyContent: 'center', gap: '10px' }}
         >
@@ -58,5 +64,6 @@ export default function Sidebar({ profile, onSignOut }) {
         </button>
       </div>
     </div>
+    </>
   );
 }

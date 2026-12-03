@@ -36,6 +36,7 @@ export default function ProfileLogin({ onLogin }) {
   const [selectedAnimal, setSelectedAnimal] = useState(null);
   const [selectedColor, setSelectedColor] = useState(null);
   const [error, setError] = useState('');
+  const [step, setStep] = useState(1);
   const [activeInput, setActiveInput] = useState(null);
   const wrapperRef = useRef(null);
 
@@ -127,8 +128,40 @@ export default function ProfileLogin({ onLogin }) {
     }, 0);
   };
 
+  const nextStep = () => {
+    setError('');
+    if (step === 1 && !name.trim()) {
+      setError('Please enter your name!');
+      return;
+    }
+    
+    if (authMode === 'login' && step === 2 && !selectedAnimal) {
+      setError('Please select your animal!');
+      return;
+    }
+    
+    if (authMode === 'register' && step === 3 && !selectedAnimal) {
+      setError('Please select an animal!');
+      return;
+    }
+    
+    setStep(step + 1);
+  };
+
+  const prevStep = () => {
+    setError('');
+    setStep(step - 1);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const finalStep = authMode === 'register' ? 4 : 3;
+    if (step < finalStep) {
+      nextStep();
+      return;
+    }
+
     setError('');
 
     if (!name.trim()) {
@@ -223,7 +256,7 @@ export default function ProfileLogin({ onLogin }) {
           <button 
             className="btn btn-primary" 
             style={{ fontSize: '1.4rem', padding: '20px 40px', width: '100%', maxWidth: '400px' }}
-            onClick={() => setAuthMode('register')}
+            onClick={() => { setAuthMode('register'); setStep(1); }}
           >
             I'm New Here! ✨
           </button>
@@ -231,7 +264,7 @@ export default function ProfileLogin({ onLogin }) {
           <button 
             className="btn btn-secondary" 
             style={{ fontSize: '1.4rem', padding: '20px 40px', width: '100%', maxWidth: '400px' }}
-            onClick={() => setAuthMode('login')}
+            onClick={() => { setAuthMode('login'); setStep(1); }}
           >
             I've Been Here Before! 👋
           </button>
@@ -251,30 +284,41 @@ export default function ProfileLogin({ onLogin }) {
 
       {error && <div style={{ color: 'var(--secondary)', marginBottom: '20px', fontWeight: 'bold' }}>{error}</div>}
 
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: '30px' }}>
-          <h3 style={{ color: 'var(--primary)' }}>What is your name?</h3>
-          <input 
-            type="text" 
-            className="input-glass"
-            placeholder="Your Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            style={{ width: '100%', maxWidth: '400px', textAlign: 'center', display: 'block', margin: '0 auto' }}
-          />
-        </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '20px', marginBottom: '10px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+        <span>Step {step} of {authMode === 'register' ? 4 : 3}</span>
+      </div>
 
-        {authMode === 'register' && (
-          <div ref={wrapperRef} style={{ marginBottom: '30px', display: 'flex', flexDirection: 'column', gap: '15px', alignItems: 'center' }}>
-            <h3 style={{ color: 'var(--primary)' }}>Tell us more about yourself!</h3>
+      <form onSubmit={handleSubmit}>
+        {step === 1 && (
+          <div style={{ marginBottom: '30px', animation: 'fadeIn 0.3s ease' }}>
+            <h3 style={{ color: 'var(--primary)' }}>What is your name?</h3>
             <input 
               type="text" 
               className="input-glass"
-              placeholder="Your Age"
-              value={age}
-              onChange={(e) => setAge(e.target.value)}
-              style={{ width: '100%', maxWidth: '400px', textAlign: 'center' }}
+              placeholder="Your Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              style={{ width: '100%', maxWidth: '400px', textAlign: 'center', display: 'block', margin: '0 auto', marginBottom: '20px' }}
             />
+            {authMode === 'register' && (
+              <>
+                <h3 style={{ color: 'var(--primary)', marginTop: '20px' }}>Your Age</h3>
+                <input 
+                  type="text" 
+                  className="input-glass"
+                  placeholder="How old are you?"
+                  value={age}
+                  onChange={(e) => setAge(e.target.value)}
+                  style={{ width: '100%', maxWidth: '400px', textAlign: 'center', display: 'block', margin: '0 auto' }}
+                />
+              </>
+            )}
+          </div>
+        )}
+
+        {step === 2 && authMode === 'register' && (
+          <div ref={wrapperRef} style={{ marginBottom: '30px', display: 'flex', flexDirection: 'column', gap: '15px', alignItems: 'center', animation: 'fadeIn 0.3s ease' }}>
+            <h3 style={{ color: 'var(--primary)' }}>Tell us more about yourself!</h3>
             <div style={{ width: '100%', maxWidth: '400px', position: 'relative' }}>
               <input 
                 type="text" 
@@ -334,63 +378,82 @@ export default function ProfileLogin({ onLogin }) {
           </div>
         )}
 
-        <div style={{ marginBottom: '30px' }}>
-          <h3 style={{ color: 'var(--primary)' }}>1. Pick an Animal</h3>
-          <div className="selection-grid">
-            {animals.map((animal) => {
-              const Icon = animal.icon;
-              const isSelected = selectedAnimal === animal.id;
-              return (
-                <div 
-                  key={animal.id}
-                  className={`selection-item ${isSelected ? 'selected' : ''}`}
-                  onClick={() => setSelectedAnimal(animal.id)}
-                  style={{ color: isSelected ? 'var(--primary)' : 'var(--text-main)' }}
-                >
-                  <Icon size={48} strokeWidth={isSelected ? 2.5 : 1.5} />
-                  <span>{animal.label}</span>
-                </div>
-              );
-            })}
+        {((step === 3 && authMode === 'register') || (step === 2 && authMode === 'login')) && (
+          <div style={{ marginBottom: '30px', animation: 'fadeIn 0.3s ease' }}>
+            <h3 style={{ color: 'var(--primary)' }}>Pick an Animal</h3>
+            <div className="selection-grid">
+              {animals.map((animal) => {
+                const Icon = animal.icon;
+                const isSelected = selectedAnimal === animal.id;
+                return (
+                  <div 
+                    key={animal.id}
+                    className={`selection-item ${isSelected ? 'selected' : ''}`}
+                    onClick={() => setSelectedAnimal(animal.id)}
+                    style={{ color: isSelected ? 'var(--primary)' : 'var(--text-main)' }}
+                  >
+                    <Icon size={48} strokeWidth={isSelected ? 2.5 : 1.5} />
+                    <span>{animal.label}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
-        <div style={{ marginBottom: '40px' }}>
-          <h3 style={{ color: 'var(--primary)' }}>2. Pick a Color</h3>
-          <div className="selection-grid" style={{ display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
-            {colors.map((color) => {
-              const isSelected = selectedColor === color.id;
-              return (
-                <div 
-                  key={color.id}
-                  onClick={() => setSelectedColor(color.id)}
-                  style={{
-                    width: '64px',
-                    height: '64px',
-                    borderRadius: '50%',
-                    backgroundColor: color.color,
-                    cursor: 'pointer',
-                    border: isSelected ? '4px solid white' : '4px solid transparent',
-                    boxShadow: isSelected ? `0 0 0 4px ${color.color}, 0 8px 16px rgba(0,0,0,0.2)` : '0 4px 8px rgba(0,0,0,0.1)',
-                    transform: isSelected ? 'scale(1.1)' : 'scale(1)',
-                    transition: 'all 0.2s ease'
-                  }}
-                />
-              );
-            })}
+        {((step === 4 && authMode === 'register') || (step === 3 && authMode === 'login')) && (
+          <div style={{ marginBottom: '40px', animation: 'fadeIn 0.3s ease' }}>
+            <h3 style={{ color: 'var(--primary)' }}>Pick a Color</h3>
+            <div className="color-selection-strip">
+              {colors.map((color) => {
+                const isSelected = selectedColor === color.id;
+                return (
+                  <div 
+                    key={color.id}
+                    onClick={() => setSelectedColor(color.id)}
+                    style={{
+                      width: '64px',
+                      height: '64px',
+                      borderRadius: '50%',
+                      backgroundColor: color.color,
+                      cursor: 'pointer',
+                      border: isSelected ? '4px solid white' : '4px solid transparent',
+                      boxShadow: isSelected ? `0 0 0 4px ${color.color}, 0 8px 16px rgba(0,0,0,0.2)` : '0 4px 8px rgba(0,0,0,0.1)',
+                      transform: isSelected ? 'scale(1.1)' : 'scale(1)',
+                      transition: 'all 0.2s ease',
+                      flexShrink: 0
+                    }}
+                  />
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
-        <button type="submit" className="btn btn-primary" style={{ fontSize: '1.2rem', padding: '16px 40px' }}>
-          {authMode === 'register' ? 'Create Profile & Login' : 'Login'}
-        </button>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '15px' }}>
+          {step > 1 && (
+            <button type="button" className="btn btn-secondary" onClick={prevStep} style={{ fontSize: '1.2rem', padding: '16px 30px' }}>
+              Back
+            </button>
+          )}
+          
+          {((step === 4 && authMode === 'register') || (step === 3 && authMode === 'login')) ? (
+            <button type="submit" className="btn btn-primary" style={{ fontSize: '1.2rem', padding: '16px 40px' }}>
+              {authMode === 'register' ? 'Create Profile & Login' : 'Login'}
+            </button>
+          ) : (
+            <button type="button" className="btn btn-primary" onClick={nextStep} style={{ fontSize: '1.2rem', padding: '16px 40px' }}>
+              Next
+            </button>
+          )}
+        </div>
       </form>
 
       <div style={{ marginTop: '30px' }}>
         <button 
           type="button" 
           className="btn btn-secondary" 
-          onClick={() => { setAuthMode(authMode === 'register' ? 'login' : 'register'); setError(''); }}
+          onClick={() => { setAuthMode(authMode === 'register' ? 'login' : 'register'); setStep(1); setError(''); }}
         >
           {authMode === 'register' ? 'I already have a profile' : 'I need to create a new profile'}
         </button>

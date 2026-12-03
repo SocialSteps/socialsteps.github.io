@@ -11,9 +11,11 @@ import Skills from './pages/Skills';
 import Stories from './pages/Stories';
 import BasicQuiz from './pages/BasicQuiz';
 import AdvancedQuiz from './pages/AdvancedQuiz';
+import { Menu } from 'lucide-react';
 import './index.css';
 
 function AppContent({ profile, setProfile }) {
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const gamification = useGamification(profile, setProfile);
 
   useEffect(() => {
@@ -28,7 +30,22 @@ function AppContent({ profile, setProfile }) {
 
   return (
     <div className="app-container">
-      <Sidebar profile={profile} onSignOut={() => setProfile(null)} />
+      <div className="top-app-bar" style={{ display: 'none' /* handled by CSS media query */ }}>
+        <button className="menu-btn" onClick={() => setIsDrawerOpen(true)}>
+          <Menu size={28} />
+        </button>
+        <div style={{ fontWeight: 'bold', color: 'var(--primary)', fontSize: '1.2rem' }}>
+          SocialSteps
+        </div>
+        <div style={{ width: 28 }} /> {/* spacer */}
+      </div>
+
+      <Sidebar 
+        profile={profile} 
+        onSignOut={() => setProfile(null)} 
+        isOpen={isDrawerOpen} 
+        onClose={() => setIsDrawerOpen(false)} 
+      />
       <main className="main-content">
         <Routes>
           <Route path="/" element={<Home profile={profile} gamification={gamification} />} />
