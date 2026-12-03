@@ -275,7 +275,7 @@ export async function transcribeAudio(base64Audio, mimeType) {
   // Clean base64 string if it contains the data URI prefix
   const base64Data = base64Audio.includes(',') ? base64Audio.split(',')[1] : base64Audio;
   
-  const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.7-flash:generateContent?key=${GEMINI_API_KEY}`;
+  const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`;
 
   const response = await fetch(GEMINI_API_URL, {
     method: "POST",
