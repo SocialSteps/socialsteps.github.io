@@ -132,6 +132,141 @@ export async function streamChatCompletion(messages, onChunk, onDone, model = "d
 
 export const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || "";
 
+function formatMessagesForGemini(messages) {
+  const systemText = messages
+    .filter((m) => m.role === "system" && m.content)
+    .map((m) => m.content)
+    .join("\n\n");
+
+  const contents = [];
+  for (const m of messages) {
+    if (m.role === "system" || !m.content) continue;
+    const role = m.role === "assistant" ? "model" : "user";
+    const last = contents[contents.length - 1];
+    if (last && last.role === role) {
+      last.parts[0].text += `\n\n${m.content}`;
+    } else {
+      contents.push({ role, parts: [{ text: m.content }] });
+    }
+  }
+
+  // Gemini multi-turn requests must start with a 'user' turn
+  if (contents.length > 0 && contents[0].role === "model") {
+    contents.unshift({ role: "user", parts: [{ text: "Hi" }] });
+  }
+
+  return {
+    ...(systemText && {
+      systemInstruction: {
+        parts: [{ text: systemText }],
+      },
+    }),
+    contents,
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 1024,
+      topP: 0.95,
+    },
+  };
+}
+
+export async function geminiChatCompletion(messages, model = "gemini-3.5-flash-lite") {
+  if (!GEMINI_API_KEY) {
+    throw new Error("Gemini API Key is missing. Please add VITE_GEMINI_API_KEY to your .env file.");
+  }
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(formatMessagesForGemini(messages)),
+  });
+
+  if (!response.ok) {
+    console.error("Failed to generate Gemini chat completion", await response.text());
+    return "Sorry, I had trouble processing that request.";
+  }
+
+  const data = await response.json();
+  const parts = data.candidates?.[0]?.content?.parts || [];
+  return parts
+    .filter((p) => p.text && !p.thought)
+    .map((p) => p.text)
+    .join("");
+}
+
+export async function streamGeminiChatCompletion(
+  messages,
+  onChunk,
+  onDone,
+  model = "gemini-3.5-flash-lite"
+) {
+  try {
+    if (!GEMINI_API_KEY) {
+      throw new Error("Gemini API Key is missing. Please add VITE_GEMINI_API_KEY to your .env file.");
+    }
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${GEMINI_API_KEY}`;
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formatMessagesForGemini(messages)),
+    });
+
+    if (!response.ok) {
+      console.error("Failed to generate Gemini stream completion", await response.text());
+      onChunk("Sorry, I had trouble processing that request.");
+      onDone();
+      return;
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+
+    const processLine = (line) => {
+      if (!line.startsWith("data: ")) return;
+      const dataStr = line.substring(6).trim();
+      if (!dataStr || dataStr === "[DONE]") return;
+
+      try {
+        const data = JSON.parse(dataStr);
+        const parts = data.candidates?.[0]?.content?.parts || [];
+        for (const part of parts) {
+          if (part.text && !part.thought) {
+            onChunk(part.text);
+          }
+        }
+      } catch (e) {
+        console.error("Error parsing Gemini stream JSON", e, dataStr);
+      }
+    };
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop() || "";
+
+      for (const line of lines) {
+        processLine(line);
+      }
+    }
+
+    if (buffer) {
+      processLine(buffer);
+    }
+
+    onDone();
+  } catch (error) {
+    console.error("Gemini streaming error:", error);
+    onChunk("Sorry, I am having trouble connecting right now.");
+    onDone();
+  }
+}
+
 export async function transcribeAudio(base64Audio, mimeType) {
   if (!GEMINI_API_KEY) {
     throw new Error("Gemini API Key is missing. Please add VITE_GEMINI_API_KEY to your .env file.");

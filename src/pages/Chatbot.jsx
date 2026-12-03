@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Send, Mic, Volume2, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
-import { chatCompletion, streamChatCompletion } from '../utils/api';
+import { geminiChatCompletion, streamGeminiChatCompletion } from '../utils/api';
 import { getSystemPrompt } from '../utils/data';
 import { playTTS } from '../utils/tts';
 import useAudioRecorder from '../hooks/useAudioRecorder';
@@ -68,7 +68,7 @@ export default function Chatbot({ profile, setProfile, gamification }) {
       }
 
       let accumulatedText = "";
-      await streamChatCompletion(
+      await streamGeminiChatCompletion(
         newMessages,
         (chunk) => {
           accumulatedText += chunk;
@@ -113,7 +113,7 @@ Output ONLY the updated paragraph of notes. No intro, no outro.`;
       }
     ];
 
-    const newNotes = await chatCompletion(summaryRequest);
+    const newNotes = await geminiChatCompletion(summaryRequest);
     
     const passwordKey = `${currentProfile.name.toLowerCase().trim()}-${currentProfile.animal}-${currentProfile.color}`;
     const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
