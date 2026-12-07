@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { socialStories } from '../utils/data';
 import { getSocialStoryVisualPath } from '../utils/socialStoriesVisuals';
+import { getSocialStoryPageVisualPath } from '../utils/socialStoriesPageVisuals';
 
 const categoryEmojis = {
   "Basic Living Skills": "🌱",
@@ -26,7 +27,9 @@ export default function Stories() {
   }, [categories]);
 
   if (selectedStory) {
-    const visualPath = getSocialStoryVisualPath(selectedStory.title);
+    const visualPath =
+      getSocialStoryPageVisualPath(selectedStory.title, currentPage) ||
+      getSocialStoryVisualPath(selectedStory.title);
     return (
       <div className="glass-panel animate-fade-in story-reader-container" style={{ height: '100%', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
         <button className="btn btn-secondary" onClick={() => setSelectedStory(null)} style={{ alignSelf: 'flex-start', marginBottom: '16px' }}>
@@ -37,9 +40,10 @@ export default function Stories() {
         <div className="glass-panel story-reader-card">
           {visualPath && (
             <img
+              key={visualPath}
               src={visualPath}
-              alt={selectedStory.title}
-              className="story-reader-illustration"
+              alt={`${selectedStory.title} — Page ${currentPage + 1} of ${selectedStory.pages.length}`}
+              className="story-reader-illustration animate-fade-in"
             />
           )}
           <p className="story-reader-text">
