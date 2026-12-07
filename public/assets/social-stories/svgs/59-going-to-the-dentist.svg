@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-label="Going to the Dentist">
+  <title>Going to the Dentist</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="400" height="260" rx="20"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="400" height="260" rx="20" fill="url(#bgGrad)"/>
+    <rect x="0" y="206" width="400" height="54" fill="#A7F3D0"/>
+    <line x1="0" y1="206" x2="400" y2="206" stroke="#2B3648" stroke-opacity="0.14" stroke-width="2"/>
+<path d="M180 0 L180 34 L212 52" fill="none" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="218" cy="56" rx="16" ry="8" fill="#FEF08A" stroke="#2B3648" stroke-width="2"/>
+<path d="M124 148 L192 148 L226 178 L124 178 Z" fill="#38BDF8" stroke="#2B3648" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="156" y="178" width="38" height="32" fill="#94A3B8" stroke="#2B3648" stroke-width="2"/>
+    <g transform="translate(164,174) scale(0.88)"><ellipse cx="0" cy="0" rx="22" ry="6" fill="#2B3648" fill-opacity="0.12"/><rect x="-17" y="-50" width="34" height="34" rx="12" fill="#EC4899" stroke="#2B3648" stroke-width="2.4"/><path d="M-12 -18 L-12 -4 L-2 -4" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 -18 L12 -4 L22 -4" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17 -44 Q-25 -32 -20 -20" fill="none" stroke="#C68642" stroke-width="7" stroke-linecap="round"/><path d="M17 -44 Q25 -32 20 -20" fill="none" stroke="#C68642" stroke-width="7" stroke-linecap="round"/><g transform="translate(0,-72)"><circle cx="-23" cy="1" r="4.5" fill="#C68642" stroke="#2B3648" stroke-width="2"/><circle cx="23" cy="1" r="4.5" fill="#C68642" stroke="#2B3648" stroke-width="2"/><circle cx="0" cy="0" r="23" fill="#C68642" stroke="#2B3648" stroke-width="2.4"/><path d="M-23 -3 L-20 -20 L-10 -15 L-2 -28 L6 -16 L16 -24 L23 -4 C16 -12 6 -13 -4 -13 C-14 -13 -19 -9 -23 -3 Z" fill="#27272A" stroke="#2B3648" stroke-width="2.2" stroke-linejoin="round"/><circle cx="-13" cy="6" r="4.5" fill="#FB7185" fill-opacity="0.28"/><circle cx="13" cy="6" r="4.5" fill="#FB7185" fill-opacity="0.28"/><circle cx="-8" cy="-2" r="2.7" fill="#2B3648"/><circle cx="8" cy="-2" r="2.7" fill="#2B3648"/><circle cx="-9" cy="-3" r="0.9" fill="#FFFFFF"/><circle cx="7" cy="-3" r="0.9" fill="#FFFFFF"/><path d="M-7 7 Q0 14 7 7" fill="none" stroke="#2B3648" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g transform="translate(296,212) scale(0.94)"><ellipse cx="0" cy="0" rx="25" ry="6.5" fill="#2B3648" fill-opacity="0.12"/><line x1="-9" y1="-36" x2="-10" y2="-4" stroke="#1E293B" stroke-width="9" stroke-linecap="round"/><line x1="9" y1="-36" x2="10" y2="-4" stroke="#1E293B" stroke-width="9" stroke-linecap="round"/><ellipse cx="-11" cy="-3" rx="7" ry="4" fill="#2B3648"/><ellipse cx="11" cy="-3" rx="7" ry="4" fill="#2B3648"/><path d="M-22 -84 C-22 -91 22 -91 22 -84 L24 -34 C24 -30 -24 -30 -24 -34 Z" fill="#FFFFFF" stroke="#2B3648" stroke-width="2.5" stroke-linejoin="round"/><path d="M-21 -76 Q-29 -58 -24 -44" fill="none" stroke="#8D5524" stroke-width="8" stroke-linecap="round"/><path d="M21 -76 Q29 -58 24 -44" fill="none" stroke="#8D5524" stroke-width="8" stroke-linecap="round"/><g transform="translate(0,-112)"><circle cx="-22" cy="1" r="4.5" fill="#8D5524" stroke="#2B3648" stroke-width="2"/><circle cx="22" cy="1" r="4.5" fill="#8D5524" stroke="#2B3648" stroke-width="2"/><circle cx="0" cy="0" r="22" fill="#8D5524" stroke="#2B3648" stroke-width="2.4"/><path d="M-24 -3 C-25 -22 -12 -28 2 -27 C16 -27 25 -18 24 -3 C20 -11 12 -14 0 -13 C-11 -13 -19 -10 -24 -3 Z" fill="#18181B" stroke="#2B3648" stroke-width="2.2" stroke-linejoin="round"/><circle cx="-13" cy="6" r="4.5" fill="#FB7185" fill-opacity="0.28"/><circle cx="13" cy="6" r="4.5" fill="#FB7185" fill-opacity="0.28"/><circle cx="-8" cy="-2" r="2.7" fill="#2B3648"/><circle cx="8" cy="-2" r="2.7" fill="#2B3648"/><circle cx="-9" cy="-3" r="0.9" fill="#FFFFFF"/><circle cx="7" cy="-3" r="0.9" fill="#FFFFFF"/><path d="M-7 7 Q0 14 7 7" fill="none" stroke="#2B3648" stroke-width="2.4" stroke-linecap="round"/><circle cx="-8" cy="-2" r="6" fill="none" stroke="#2B3648" stroke-width="2"/><circle cx="8" cy="-2" r="6" fill="none" stroke="#2B3648" stroke-width="2"/><line x1="-2" y1="-2" x2="2" y2="-2" stroke="#2B3648" stroke-width="2"/></g></g>
+    <g transform="translate(82,74) scale(1.15)"><path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12 Z" fill="#38BDF8"/></g>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-label="Answering the Telephone">
+  <title>Answering the Telephone</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="400" height="260" rx="20"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="400" height="260" rx="20" fill="url(#bgGrad)"/>
+    <rect x="0" y="206" width="400" height="54" fill="#FED7AA"/>
+    <line x1="0" y1="206" x2="400" y2="206" stroke="#2B3648" stroke-opacity="0.14" stroke-width="2"/>
+    <g transform="translate(148,212) scale(0.96)"><ellipse cx="0" cy="0" rx="22" ry="6" fill="#2B3648" fill-opacity="0.12"/><line x1="-8" y1="-26" x2="-9" y2="-4" stroke="#334155" stroke-width="7.5" stroke-linecap="round"/><line x1="8" y1="-26" x2="9" y2="-4" stroke="#334155" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="-10" cy="-3" rx="6" ry="3.5" fill="#2B3648"/><ellipse cx="10" cy="-3" rx="6" ry="3.5" fill="#2B3648"/><path d="M-18 -60 C-18 -66 18 -66 18 -60 L20 -24 C20 -20 -20 -20 -20 -24 Z" fill="#EC4899" stroke="#2B3648" stroke-width="2.4" stroke-linejoin="round"/><path d="M-17 -56 Q-25 -44 -20 -32" fill="none" stroke="#C68642" stroke-width="7" stroke-linecap="round"/><path d="M17 -56 Q25 -44 20 -32" fill="none" stroke="#C68642" stroke-width="7" stroke-linecap="round"/><g transform="translate(0,-84)"><circle cx="-23" cy="1" r="4.5" fill="#C68642" stroke="#2B3648" stroke-width="2"/><circle cx="23" cy="1" r="4.5" fill="#C68642" stroke="#2B3648" stroke-width="2"/><circle cx="0" cy="0" r="23" fill="#C68642" stroke="#2B3648" stroke-width="2.4"/><path d="M-23 -3 L-20 -20 L-10 -15 L-2 -28 L6 -16 L16 -24 L23 -4 C16 -12 6 -13 -4 -13 C-14 -13 -19 -9 -23 -3 Z" fill="#27272A" stroke="#2B3648" stroke-width="2.2" stroke-linejoin="round"/><circle cx="-13" cy="6" r="4.5" fill="#FB7185" fill-opacity="0.28"/><circle cx="13" cy="6" r="4.5" fill="#FB7185" fill-opacity="0.28"/><circle cx="-8" cy="-2" r="2.7" fill="#2B3648"/><circle cx="8" cy="-2" r="2.7" fill="#2B3648"/><circle cx="-9" cy="-3" r="0.9" fill="#FFFFFF"/><circle cx="7" cy="-3" r="0.9" fill="#FFFFFF"/><path d="M-7 7 Q0 14 7 7" fill="none" stroke="#2B3648" stroke-width="2.4" stroke-linecap="round"/></g></g>
+<g transform="translate(274,116)"><rect x="-26" y="-44" width="52" height="88" rx="12" fill="#334155" stroke="#2B3648" stroke-width="2.6"/>
+<rect x="-18" y="-32" width="36" height="58" rx="6" fill="#BAE6FD"/>
+<circle cx="0" cy="34" r="4" fill="#94A3B8"/>
+</g>
+    <g transform="translate(304,108) scale(1,1)" fill="none" stroke="#F97316" stroke-width="2.8" stroke-linecap="round"><path d="M6 -8 A12 12 0 0 1 6 8"/><path d="M13 -14 A20 20 0 0 1 13 14"/><path d="M20 -20 A28 28 0 0 1 20 20" opacity="0.65"/></g>
+    <g transform="translate(244,108) scale(-1,1)" fill="none" stroke="#F97316" stroke-width="2.8" stroke-linecap="round"><path d="M6 -8 A12 12 0 0 1 6 8"/><path d="M13 -14 A20 20 0 0 1 13 14"/><path d="M20 -20 A28 28 0 0 1 20 20" opacity="0.65"/></g>
+  </g>
+</svg>

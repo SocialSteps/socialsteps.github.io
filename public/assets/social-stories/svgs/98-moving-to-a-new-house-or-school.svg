@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-label="Moving to a New House or School">
+  <title>Moving to a New House or School</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="400" height="260" rx="20"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="400" height="260" rx="20" fill="url(#bgGrad)"/>
+    <g><circle cx="346" cy="44" r="17" fill="#FDE047" stroke="#F59E0B" stroke-width="2"/><line x1="368.0" y1="44.0" x2="375.0" y2="44.0" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><line x1="361.6" y1="59.6" x2="366.5" y2="64.5" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><line x1="346.0" y1="66.0" x2="346.0" y2="73.0" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><line x1="330.4" y1="59.6" x2="325.5" y2="64.5" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><line x1="324.0" y1="44.0" x2="317.0" y2="44.0" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><line x1="330.4" y1="28.4" x2="325.5" y2="23.5" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><line x1="346.0" y1="22.0" x2="346.0" y2="15.0" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><line x1="361.6" y1="28.4" x2="366.5" y2="23.5" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/></g>
+    <path d="M-20 260 L-20 208 Q100 182 210 200 T420 204 L420 260 Z" fill="#BFDBFE"/>
+<rect x="42" y="148" width="56" height="58" rx="6" fill="#D97706" stroke="#2B3648" stroke-width="2.4"/>
+<line x1="42" y1="168" x2="98" y2="168" stroke="#2B3648" stroke-width="2"/>
+<rect x="104" y="164" width="46" height="42" rx="6" fill="#F59E0B" stroke="#2B3648" stroke-width="2.4"/>
+<rect x="242" y="106" width="118" height="100" rx="8" fill="#FEF3C7" stroke="#2B3648" stroke-width="2.5"/>
+<polygon points="230,112 301,56 372,112" fill="#3B82F6" stroke="#2B3648" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="284" y="152" width="34" height="54" rx="4" fill="#F97316" stroke="#2B3648" stroke-width="2.2"/>
+    <g transform="translate(192,212) scale(0.94)"><ellipse cx="0" cy="0" rx="22" ry="6" fill="#2B3648" fill-opacity="0.12"/><line x1="-8" y1="-26" x2="-9" y2="-4" stroke="#334155" stroke-width="7.5" stroke-linecap="round"/><line x1="8" y1="-26" x2="9" y2="-4" stroke="#334155" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="-10" cy="-3" rx="6" ry="3.5" fill="#2B3648"/><ellipse cx="10" cy="-3" rx="6" ry="3.5" fill="#2B3648"/><path d="M-18 -60 C-18 -66 18 -66 18 -60 L20 -24 C20 -20 -20 -20 -20 -24 Z" fill="#EC4899" stroke="#2B3648" stroke-width="2.4" stroke-linejoin="round"/><path d="M-17 -56 Q-25 -44 -20 -32" fill="none" stroke="#C68642" stroke-width="7" stroke-linecap="round"/><path d="M17 -56 Q25 -44 20 -32" fill="none" stroke="#C68642" stroke-width="7" stroke-linecap="round"/><g transform="translate(0,-84)"><circle cx="-23" cy="1" r="4.5" fill="#C68642" stroke="#2B3648" stroke-width="2"/><circle cx="23" cy="1" r="4.5" fill="#C68642" stroke="#2B3648" stroke-width="2"/><circle cx="0" cy="0" r="23" fill="#C68642" stroke="#2B3648" stroke-width="2.4"/><path d="M-23 -3 L-20 -20 L-10 -15 L-2 -28 L6 -16 L16 -24 L23 -4 C16 -12 6 -13 -4 -13 C-14 -13 -19 -9 -23 -3 Z" fill="#27272A" stroke="#2B3648" stroke-width="2.2" stroke-linejoin="round"/><circle cx="-13" cy="6" r="4.5" fill="#FB7185" fill-opacity="0.28"/><circle cx="13" cy="6" r="4.5" fill="#FB7185" fill-opacity="0.28"/><circle cx="-8" cy="-2" r="2.7" fill="#2B3648"/><circle cx="8" cy="-2" r="2.7" fill="#2B3648"/><circle cx="-9" cy="-3" r="0.9" fill="#FFFFFF"/><circle cx="7" cy="-3" r="0.9" fill="#FFFFFF"/><path d="M-7 7 Q0 14 7 7" fill="none" stroke="#2B3648" stroke-width="2.4" stroke-linecap="round"/></g></g>
+  </g>
+</svg>

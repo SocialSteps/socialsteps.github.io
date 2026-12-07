@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-label="When Food Touches on My Plate">
+  <title>When Food Touches on My Plate</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="400" height="260" rx="20"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="400" height="260" rx="20" fill="url(#bgGrad)"/>
+    <rect x="0" y="206" width="400" height="54" fill="#FED7AA"/>
+    <line x1="0" y1="206" x2="400" y2="206" stroke="#2B3648" stroke-opacity="0.14" stroke-width="2"/>
+<circle cx="200" cy="128" r="76" fill="#FFFFFF" stroke="#2B3648" stroke-width="3"/>
+<line x1="200" y1="52" x2="200" y2="128" stroke="#2B3648" stroke-width="3"/>
+<line x1="124" y1="128" x2="276" y2="128" stroke="#2B3648" stroke-width="3"/>
+<circle cx="164" cy="96" r="14" fill="#10B981" stroke="#2B3648" stroke-width="2"/>
+<circle cx="180" cy="108" r="10" fill="#34D399" stroke="#2B3648" stroke-width="2"/>
+<circle cx="234" cy="98" r="14" fill="#F97316" stroke="#2B3648" stroke-width="2"/>
+<rect x="164" y="144" width="72" height="28" rx="8" fill="#FBBF24" stroke="#2B3648" stroke-width="2"/>
+    <g transform="translate(312,74) scale(1.1)"><path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12 Z" fill="#10B981"/></g>
+    <g transform="translate(88,74) scale(0.9)"><path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12 Z" fill="#F97316"/></g>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-label="Getting Ready for Bed">
+  <title>Getting Ready for Bed</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="400" height="260" rx="20"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="400" height="260" rx="20" fill="url(#bgGrad)"/>
+    <rect x="0" y="206" width="400" height="54" fill="#334155"/>
+    <line x1="0" y1="206" x2="400" y2="206" stroke="#2B3648" stroke-opacity="0.14" stroke-width="2"/>
+<rect x="284" y="24" width="80" height="76" rx="10" fill="#1E293B" stroke="#2B3648" stroke-width="2.5"/>
+<path d="M326 42 A14 14 0 1 0 340 66 A11 11 0 1 1 326 42 Z" fill="#FDE047"/>
+    <g transform="translate(304,46) scale(0.55)"><path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12 Z" fill="#FEF08A"/></g>
+    <g transform="translate(344,78) scale(0.45)"><path d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12 Z" fill="#FEF08A"/></g>
+<rect x="44" y="140" width="212" height="68" rx="12" fill="#8B5CF6" stroke="#2B3648" stroke-width="2.5"/>
+<rect x="56" y="122" width="52" height="24" rx="10" fill="#FFFFFF" stroke="#2B3648" stroke-width="2.2"/>
+    <g transform="translate(114,176) scale(0.86)"><ellipse cx="0" cy="0" rx="22" ry="6" fill="#2B3648" fill-opacity="0.12"/><rect x="-17" y="-50" width="34" height="34" rx="12" fill="#A78BFA" stroke="#2B3648" stroke-width="2.4"/><path d="M-12 -18 L-12 -4 L-2 -4" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 -18 L12 -4 L22 -4" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17 -44 Q-25 -32 -20 -20" fill="none" stroke="#E6B89C" stroke-width="7" stroke-linecap="round"/><path d="M17 -44 Q25 -32 20 -20" fill="none" stroke="#E6B89C" stroke-width="7" stroke-linecap="round"/><g transform="translate(0,-72)"><circle cx="-23" cy="1" r="4.5" fill="#E6B89C" stroke="#2B3648" stroke-width="2"/><circle cx="23" cy="1" r="4.5" fill="#E6B89C" stroke="#2B3648" stroke-width="2"/><circle cx="0" cy="0" r="23" fill="#E6B89C" stroke="#2B3648" stroke-width="2.4"/><path d="M-26 10 C-28 -18 -16 -28 0 -28 C16 -28 28 -18 26 10 C22 4 21 -8 18 -12 C10 -15 -10 -15 -18 -12 C-21 -8 -22 4 -26 10 Z" fill="#5C3A21" stroke="#2B3648" stroke-width="2.2" stroke-linejoin="round"/><path d="M-12 -1 Q-8 3 -4 -1" fill="none" stroke="#2B3648" stroke-width="2.4" stroke-linecap="round"/><path d="M4 -1 Q8 3 12 -1" fill="none" stroke="#2B3648" stroke-width="2.4" stroke-linecap="round"/><path d="M-4 9 Q0 11 4 9" fill="none" stroke="#2B3648" stroke-width="2" stroke-linecap="round"/></g></g>
+<rect x="178" y="152" width="44" height="28" rx="4" fill="#FDE047" stroke="#2B3648" stroke-width="2"/>
+  </g>
+</svg>
